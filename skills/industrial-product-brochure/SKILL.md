@@ -6,6 +6,8 @@ version: 1.0.0
 
 # Industrial Product Brochure
 
+**Workflow snapshot** 2026-10-10 UTC+8 (`825e981`). Page auditing uses Pillow locally. A dated live evaluation of image generation for brochure assets is pending.
+
 Use this skill to turn product assets into commercially useful industrial brochure pages. Treat the work as print production and sales communication, not as a loose image prompt.
 
 The page must satisfy four priorities, in order:
