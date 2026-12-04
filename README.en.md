@@ -1,5 +1,7 @@
 # Industrial Product Brochure
 
+**Workflow snapshot** 2026-10-10 UTC+8 (`825e981`). **Engineering check** 2026-12-03 (Los Angeles), covering CLI checks for page count, gaps, duplicates and valid deliveries. Run `make verify` at the repository root. Page auditing uses Pillow locally. A dated live evaluation of image generation for brochure assets is pending.
+
 Turn equipment photos, model information and technical specifications into clear, consistent product brochures, from single product pages to multi-model catalogs and print handoff.
 
 [中文](README.md) · **English**

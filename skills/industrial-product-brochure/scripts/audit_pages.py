@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import re
 from pathlib import Path
 
@@ -32,7 +33,16 @@ def audit(folder: Path, expected_pages: int | None) -> int:
             files.append((number, path))
 
     files.sort(key=lambda item: item[0])
-    found = {number for number, _ in files}
+    counts = Counter(number for number, _ in files)
+    found = set(counts)
+    warnings: list[str] = []
+    if not files:
+        warnings.append("No page images found")
+    for number in sorted(counts):
+        if counts[number] > 1:
+            warnings.append(f"Duplicate page number: P{number}")
+        if expected_pages is not None and not 1 <= number <= expected_pages:
+            warnings.append(f"Unexpected page: P{number}")
 
     missing = []
     if expected_pages:
@@ -43,12 +53,11 @@ def audit(folder: Path, expected_pages: int | None) -> int:
     if expected_pages:
         print(f"Expected pages: {expected_pages}")
     if missing:
-        print("Missing pages:", ", ".join(f"P{n}" for n in missing))
+        warnings.append("Missing pages: " + ", ".join(f"P{n}" for n in missing))
 
     print()
     print("Page\tFile\tPixels\tRatio\tApprox A4 DPI\tSize MB")
 
-    warnings: list[str] = []
     for number, path in files:
         with Image.open(path) as img:
             width, height = img.size
@@ -82,6 +91,9 @@ def main() -> int:
 
     if not args.folder.exists() or not args.folder.is_dir():
         parser.error(f"Folder does not exist: {args.folder}")
+
+    if args.expected_pages is not None and args.expected_pages < 1:
+        parser.error("--expected-pages must be positive")
 
     return audit(args.folder, args.expected_pages)
 
